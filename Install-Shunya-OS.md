@@ -15,12 +15,9 @@ To use shunya interfaces you need Shunya OS installed.
 ### Step 1 : Install Etcher 
 
 #### For Ubuntu 16.04 
-1. Run this command in the Terminal 
-
-```bash
-$ sudo apt update
-$ sudo apt install balena-etcher-electron
-```
+1. Download [balenaEtcher](https://www.balena.io/etcher/) for Linux. 
+2. Extract the zip file.
+3. Run AppImage `sudo ./balenaEtcher-xxx.AppImage`
 
 #### For Windows
 
@@ -39,7 +36,7 @@ $ sudo apt install balena-etcher-electron
 1. Insert SD card.
 1. Click on Flash. 
 
-![Oops!, No Image to display](assets/install.gif)
+![install-shunya-os](assets/install.gif)
 
 This will start loading the SD-card with Shunya OS.
 

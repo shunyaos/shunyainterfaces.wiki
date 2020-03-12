@@ -88,3 +88,5 @@ directory. (think this through)
 
 - [X] Make sure you have documented the Sensor ID.
 - [X] Ensure Simple API's  and Advance API's are documented.
+
+- To `@nvie` for the git branching model that the project uses - [Checkout link](https://nvie.com/posts/a-successful-git-branching-model/)

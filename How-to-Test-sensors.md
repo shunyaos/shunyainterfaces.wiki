@@ -10,7 +10,7 @@
 Before you begin testing please, Check 
 
 - [X] Ensure that the H/W sensor is working perfectly. 
-(Test with Arduino to know if the sensor H/W works)
+(Test with Arduino and Arduino library to know if the sensor H/W works)
 - [X] Ensure that the sensor is fully ported.
 - [X] Ensure that an example for your Sensor/Feature is available in the `examples/` folder.
 
@@ -142,7 +142,7 @@ So when we write `pin 1: 1.1` Shunya Interfaces understands it as
 
 For example:
 Sensor 6 and Data Pin 1 connected to pin 3 on the board.
-```sh
+```yaml
 pin 3: 6.1
 ```
 
@@ -150,7 +150,7 @@ pin 3: 6.1
 You can create an array of Sensor ID's and assign it to a pin.
 
 For Example:
-```sh
+```yaml
 pin 3: [1.1, 6.1]
 ```
 
