@@ -39,6 +39,18 @@ While porting sensors Use these API's for interacting with sensors.
 | `wireEnd()` | De-initialize the I2C device | [Read More](#wireend) |
 
 
+## SPI API
+| **API** | **Description** | **Details** |
+| ------ | ------ | ------ |
+| `spiBegin()` | Initializes the SPI device | [Read More](#spibegin) |
+| `spiBeginTransaction()` | Starts SPI communication.  | [Read More](#spibegintransaction) |
+| `spiTransfer()` | Send data to the I2C device | [Read More](#spitransfer) |
+| `spiEndTransaction()` | End the SPI transaction | [Read More](#spiendtransaction) |
+| `spiEnd()` | End the SPI communication | [Read More](#spiend) |
+| `spiSetBitOrder()` | Set the bit order to MSB or LSB first | [Read More](#spisetbitorder) |
+| `spiSetClock()` | Set SPI clock rate | [Read More](#spisetclock) |
+| `spiSetDataMode()` | Set SPI mode | [Read More](#spisetdatamode) |
+
 ---
 
 ## GPIO API
@@ -223,3 +235,101 @@ While porting sensors Use these API's for interacting with sensors.
 **Usage** : wireWriteReg8(fd,0x10,0x01); //Write 0x01 in the register whose address is 0x10
 
 ---
+
+
+## SPI API
+
+### `spiBegin()`
+
+**Description** : Initializes the SPI bus. 
+
+**Return-type** : void
+
+**Usage** : spiBegin();
+
+----
+
+### `spiBeginTransaction()`
+
+**Description** : Starts SPI communication.
+
+**Parameters**
+- clock       SPI clock in Hz
+- bit_order   Bit order for SPI
+- mode  SPI mode (can be 0,1,2,3)
+
+**Return-type** : void
+
+**Usage** : spiBeginTransaction(50000, MSBFIRST, 0);
+
+----
+
+### `spiTransfer()`
+
+**Description** : Write 8 bits (1 byte) of data to the SPI bus.
+
+**Parameters**
+- `val` Data to be written to the SPI device.
+
+**Return-type** : Returns the Rx buffer of the SPI bus.
+
+**Usage** : spiTransfer(0x5D);
+
+----
+
+### `spiEndTransaction()`
+
+**Description** : Ends the SPI communication.
+
+**Return-type** : void
+
+**Usage** : spiEndTransaction();
+
+----
+
+### `spiEnd()`
+
+**Description** : Ends the SPI device.
+
+**Return-type** : void
+
+**Usage** : spiEnd();
+
+----
+
+### `spiSetBitOrder()`
+
+**Description** : Set the bit order to MSB or LSB first.
+
+**Parameters**
+- `order`       Bit order
+
+**Return-type** : void
+
+**Usage** : spiSetBitOrder(MSBFIRST);
+
+----
+
+### `spiSetClock()`
+
+**Description** : Set SPI clock rate
+
+**Parameters**
+- `max_speed`   Clock rate
+
+**Return-type** : void
+
+**Usage** : spiSetClock(500000);
+
+----
+
+### `spiSetDataMode()`
+
+**Description** : Set SPI mode
+
+**Parameters**
+- `mode` SPI mode (can be 0,1,2,3)
+
+**Return-type** : void
+
+**Usage** : spiSetDataMode(0);
